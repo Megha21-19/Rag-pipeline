@@ -1,0 +1,72 @@
+CROCCRM PRODUCT FAQ & SUPPORT GUIDE
+For Internal Use and Customer Success
+================================================================
+
+GENERAL QUESTIONS
+------------------
+
+Q: What types of loans does CrocCRM support?
+A: CrocCRM supports five commercial lending product types: Merchant Cash Advance (MCA), SBA loans (7a and 504 programs), Invoice Factoring, Equipment Financing, and Real Estate Cash-Out Refinancing. Each product type has its own underwriting criteria, lender matching rules, and document requirements within the platform.
+
+Q: Is CrocCRM a lender?
+A: No. CrocCRM is a software platform for commercial loan brokers. We do not originate, fund, or service loans. Our platform helps brokers manage their deal pipeline, analyze bank statements, match deals to eligible lenders, and track document access.
+
+Q: What makes CrocCRM different from generic CRM tools like Salesforce or HubSpot?
+A: CrocCRM is purpose-built for commercial loan brokers. Unlike generic CRMs, CrocCRM includes AI-powered underwriting features: automated bank statement parsing, AI email classification, a lender-specific rules engine, and patent-pending document tracking. Generic CRMs require extensive customization and do not understand commercial lending workflows out of the box.
+
+Q: How much does CrocCRM cost?
+A: CrocCRM is offered as a monthly SaaS subscription. Pricing tiers are based on deal volume and team size. Please contact sales@pathwaycatalyst.com for current pricing.
+
+UNDERWRITING & AI FEATURES
+-----------------------------
+
+Q: How does the email classification work?
+A: CrocCRM uses a three-tier classification pipeline. First, a fine-tuned DistilBERT model (trained on 34,000+ labeled emails) attempts to classify the email with a confidence threshold of 0.85. If confidence is below the threshold, the email is passed to the Claude API for richer contextual analysis. As a final fallback, a library of 200+ regex patterns handles well-structured standard templates. This pipeline achieves over 95% classification accuracy in production.
+
+Q: What bank statement formats does CrocCRM support?
+A: CrocCRM has native parsers for Chase, Wells Fargo, Bank of America, and PNC — which together cover the majority of small business banking in the US. For all other banks or non-standard statement formats, CrocCRM uses a LayoutLMv3-based document AI model as a fallback. Parsed outputs include average daily balance, net monthly deposits, NSF/overdraft frequency, and revenue trend scores.
+
+Q: What metrics does CrocCRM extract from bank statements?
+A: The bank statement parser extracts and computes: Average Daily Balance (ADB), Net Monthly Deposits, NSF/Overdraft count per month, Beginning and Ending Balance, Revenue Consistency Score (0-100), and Deposit Velocity Trend. These metrics feed directly into lender matching scores.
+
+Q: How does lender matching work?
+A: The lender rules engine compares deal attributes against configurable lender criteria including minimum FICO score, minimum time in business, minimum monthly revenue, allowed SIC codes, geographic restrictions, and deal size limits. The engine returns a ranked list of eligible lenders, estimated terms, and a confidence score per match. Declination reasons are provided for non-matching lenders to help brokers understand what needs to improve.
+
+Q: Can I customize lender criteria?
+A: Lender profiles are managed by the CrocCRM team in partnership with lenders. Brokers can request additions or updates to lender profiles by contacting support. Direct broker editing of lender criteria is not available in the current version.
+
+DOCUMENT SECURITY
+------------------
+
+Q: What is the watermarking feature?
+A: CrocCRM's patent-pending watermarking system (USPTO Provisional Patent #63/846,461) embeds a unique, invisible token into each PDF sent through the platform. The token is specific to the recipient and document, so if a document is leaked or shared without authorization, CrocCRM can identify exactly which copy was involved.
+
+Q: How does beacon tracking work?
+A: When a watermarked document is opened, up to three tracking channels fire independently: (1) an HTTP pixel request to our tracking server, (2) a DNS lookup encoding the unique token, and (3) an SMB/UNC path reference for Windows environments. Each event is logged with recipient ID, timestamp, IP address, and user agent. Brokers receive configurable webhook alerts.
+
+Q: Is the watermark visible to document recipients?
+A: No. The watermark is completely invisible. It is embedded as an XObject on each page of the PDF and encoded in document metadata. Recipients cannot see, detect, or remove it through standard PDF readers.
+
+SECURITY & COMPLIANCE
+-----------------------
+
+Q: How is client data protected?
+A: All personally identifiable information (PII) is encrypted at rest using AES-256 encryption. Data in transit is protected via TLS 1.3. The platform uses Row-Level Security (RLS) in the database to ensure strict tenant isolation — no broker can access another broker's data.
+
+Q: What authentication method does CrocCRM use?
+A: CrocCRM uses Google OAuth 2.0 for user authentication. JWT tokens are issued upon login with a 24-hour expiry. API access requires Bearer token authentication on all endpoints.
+
+Q: Where is CrocCRM data hosted?
+A: CrocCRM is hosted on Railway (containerized deployment) with Supabase (PostgreSQL) as the database layer. All data is stored in US-based data centers.
+
+TROUBLESHOOTING
+----------------
+
+Q: My bank statement failed to parse. What should I do?
+A: First, ensure the statement is a text-based PDF (not a scanned image). For scanned statements, use the "Upload Scanned Statement" option which triggers the LayoutLMv3 OCR pipeline. If parsing still fails, contact support with the statement file and we will add it to our parser improvement queue.
+
+Q: The email classifier assigned the wrong category. How do I correct it?
+A: You can manually override any classification in the deal inbox. Click the category label and select the correct type from the dropdown. Manual corrections are fed back into our training pipeline to improve future accuracy.
+
+Q: How do I add a new team member to my CrocCRM account?
+A: Go to Settings → Team → Invite Member. Enter their email address and assign a role (Admin, Broker, or Read-Only). They will receive a Google OAuth invitation link valid for 48 hours.

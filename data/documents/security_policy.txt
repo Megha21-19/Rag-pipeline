@@ -1,0 +1,126 @@
+PATHWAY CATALYST PARTNERS
+INFORMATION SECURITY & DATA PRIVACY POLICY
+Version 1.2 | Legal & Compliance Division
+================================================================
+
+1. PURPOSE AND SCOPE
+----------------------
+This policy governs the collection, processing, storage, and transmission of data handled by Pathway Catalyst Partners, LLC and its SaaS product CrocCRM. It applies to all employees, contractors, and third-party integrations.
+
+2. DATA CLASSIFICATION
+-----------------------
+Level 1 — Public: Marketing materials, product documentation, published FAQs
+Level 2 — Internal: Company handbooks, operational procedures, team communications
+Level 3 — Confidential: Customer business data, financial documents, deal information
+Level 4 — Restricted: Authentication credentials, encryption keys, PII (SSN, EIN, bank account numbers)
+
+Handling Rules:
+  - Level 3 and 4 data must never leave the production environment without explicit authorization
+  - Level 4 data must be encrypted both in transit and at rest at all times
+  - Developers may not store Level 3/4 data on personal devices
+
+3. ACCESS CONTROL POLICY
+-------------------------
+3.1 User Authentication:
+  - All platform access requires Google OAuth 2.0 authentication
+  - Multi-factor authentication (MFA) is mandatory for Admin roles
+  - Shared credentials are strictly prohibited
+  - Inactive accounts are automatically disabled after 90 days
+
+3.2 Role-Based Access Control (RBAC):
+  Admin Role:
+    - Full platform access
+    - Can invite/remove team members
+    - Can access all tenant data (superadmin only for Pathway Catalyst staff)
+
+  Broker Role:
+    - Access to own deal pipeline only
+    - Can upload documents, trigger underwriting, send watermarked documents
+    - Cannot access other brokers' data (enforced via RLS)
+
+  Read-Only Role:
+    - View-only access to deal pipeline
+    - Cannot upload documents or trigger AI workflows
+    - Suitable for compliance reviewers or managers
+
+3.3 API Access:
+  - All API endpoints require Bearer token authentication
+  - Tokens expire after 24 hours
+  - API rate limit: 100 requests per minute per tenant
+  - Suspicious API activity triggers automatic account lockout
+
+4. DATA RETENTION AND DELETION
+--------------------------------
+  - Active customer data: Retained for duration of subscription + 2 years
+  - Terminated customer data: Deleted within 90 days of account closure
+  - Audit logs: Retained for 7 years (financial services compliance)
+  - Beacon tracking events: Retained for 3 years
+  - Customer deletion requests: Processed within 30 days (CCPA compliance)
+
+5. ENCRYPTION STANDARDS
+------------------------
+  At Rest:
+    - Database (Supabase): AES-256 encryption for all stored data
+    - File storage: AES-256 for uploaded documents
+    - Encryption keys managed via Supabase Key Management Service
+
+  In Transit:
+    - All API traffic: TLS 1.3 minimum
+    - Internal service communication: mTLS where applicable
+    - Deprecation: TLS 1.0 and 1.1 are not supported
+
+6. INCIDENT RESPONSE
+---------------------
+6.1 Severity Levels:
+  Critical: Data breach, unauthorized access to Level 4 data → Response: <1 hour
+  High: Service unavailability, suspected intrusion → Response: <4 hours
+  Medium: Policy violation, failed authentication spike → Response: <24 hours
+  Low: Configuration drift, minor anomalies → Response: <72 hours
+
+6.2 Breach Notification:
+  - Affected customers notified within 72 hours of confirmed breach
+  - Regulatory notification per applicable state data breach laws
+  - Incident post-mortem required for all Critical and High incidents
+
+7. THIRD-PARTY INTEGRATIONS
+-----------------------------
+Approved Third-Party Services:
+  - Anthropic API: AI classification and document analysis. Data processed per Anthropic's API data privacy policy (no training on API inputs).
+  - Railway: Infrastructure hosting. SOC 2 Type II certified.
+  - Supabase: Database and auth. SOC 2 Type II certified.
+  - Google OAuth: Authentication. Compliant with Google API Services User Data Policy.
+
+Data Sharing Restrictions:
+  - Customer financial data is NEVER shared with AI training pipelines
+  - Lender matching data is anonymized before any analytical use
+  - No customer data is sold or transferred to third parties for marketing
+
+8. EMPLOYEE SECURITY OBLIGATIONS
+----------------------------------
+All Pathway Catalyst Partners employees and contractors must:
+  - Complete security awareness training within 30 days of joining
+  - Use a password manager (company-provided: Bitwarden Business)
+  - Enable full-disk encryption on work devices
+  - Report suspected phishing or security incidents immediately to security@pathwaycatalyst.com
+  - Not use personal email accounts for business communications
+
+Violations of this policy may result in immediate termination and potential legal liability.
+
+9. COMPLIANCE FRAMEWORK
+------------------------
+CrocCRM is designed to support broker compliance with:
+  - Gramm-Leach-Bliley Act (GLBA) — financial data privacy
+  - California Consumer Privacy Act (CCPA) — consumer data rights
+  - SOC 2 Type II (in progress — target Q4 2025)
+
+10. POLICY REVIEW SCHEDULE
+----------------------------
+This policy is reviewed and updated:
+  - Annually (minimum)
+  - After any Critical security incident
+  - When significant changes are made to the tech stack or data flows
+  - When new regulatory requirements are identified
+
+Next scheduled review: January 2026
+Policy owner: CTO (Maheedhar)
+Approved by: CEO (Thomas Chillemi)

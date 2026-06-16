@@ -1,0 +1,74 @@
+PATHWAY CATALYST PARTNERS — COMPANY HANDBOOK
+Version 2.1 | Effective January 2025
+================================================================
+
+SECTION 1: COMPANY OVERVIEW
+--------------------------------
+Pathway Catalyst Partners, LLC is a technology-driven financial services company headquartered in New York City. The company was co-founded by Maheedhar (CTO) and Thomas Chillemi (CEO) with a 50-50 equity structure. Our flagship product, CrocCRM, is an AI-powered underwriting platform purpose-built for commercial loan brokers.
+
+Our Mission: To democratize access to commercial lending intelligence by giving brokers the same underwriting firepower as institutional lenders.
+
+SECTION 2: CORE PRODUCT — CrocCRM
+-----------------------------------
+CrocCRM is a multi-tenant SaaS platform that serves commercial loan brokers across the following product verticals:
+  - Merchant Cash Advance (MCA)
+  - SBA loans (7a, 504)
+  - Invoice Factoring
+  - Equipment Financing
+  - Real Estate Cash-Out Refinancing
+
+Key Platform Features:
+  1. AI Underwriting Engine: Three-tiered email classification pipeline using DistilBERT, Claude API, and regex fallback.
+  2. Bank Statement Parser: Native parsers for Chase, Wells Fargo, Bank of America, and PNC, with LayoutLMv3 as fallback.
+  3. Lender Rules Engine: Matches deals to eligible lenders based on configurable criteria including FICO, time in business, monthly revenue, and industry SIC codes.
+  4. Deal Pipeline Manager: Kanban-style deal tracking from lead to funded.
+  5. Patent-Pending Watermarking: Recipient-specific PDF watermarking with multi-channel beacon tracking (HTTP, DNS, SMB/UNC) per USPTO Provisional Patent #63/846,461.
+
+SECTION 3: TECHNOLOGY STACK
+-----------------------------
+Infrastructure:
+  - Hosting: Railway (containerized deployment)
+  - Database: Supabase (PostgreSQL + pgvector)
+  - AI: Anthropic Claude API (primary), local Ollama/Qwen (privacy-sensitive tasks)
+  - Current COGS: ~$239/month
+
+Development Stack:
+  - Backend: Python / FastAPI
+  - Frontend: TypeScript / Next.js / React
+  - ML: PyTorch, HuggingFace Transformers, sentence-transformers
+  - Containerization: Docker
+
+SECTION 4: BUSINESS METRICS (as of Q1 2025)
+---------------------------------------------
+  - Monthly Recurring Revenue (MRR): ~$3,000
+  - Month-over-Month Growth: ~50%
+  - Customer Churn: 0%
+  - Paying Customers: 3 (full-price)
+
+SECTION 5: TEAM & OPERATIONS
+------------------------------
+Thomas Chillemi (CEO):
+  - US Citizen
+  - Primary commercial relationship-holder
+  - Primary submitter for SBIR and defense contracts
+  - Point of contact for government partnerships
+
+Maheedhar (CTO):
+  - Principal Investigator for all technical work
+  - Full-stack development, ML engineering, product architecture
+  - On STEM OPT (expiring February 2027); EB-1A petition filed June 2025
+
+SECTION 6: INTELLECTUAL PROPERTY
+----------------------------------
+USPTO Provisional Patent #63/846,461 covers:
+  - Recipient-specific PDF watermarking system
+  - Multi-channel beacon tracking (HTTP pixel, DNS lookup, SMB/UNC path)
+  - Per-page XObject embedding for granular access tracking
+  - Applicable to document security in financial services and legal sectors
+
+SECTION 7: EMPLOYEE POLICIES
+------------------------------
+Work Hours: Flexible, results-oriented. Core collaboration hours 10 AM – 4 PM EST.
+Remote Work: Fully remote. Team distributed across NYC and surrounding areas.
+Equity Vesting: Founders vested at formation. Employee equity pool: 10% (unallocated as of this writing).
+Code of Conduct: All team members are expected to uphold integrity in client dealings, protect client data under applicable financial privacy laws, and disclose conflicts of interest immediately.

@@ -1,0 +1,137 @@
+CROCCRM TECHNICAL ARCHITECTURE DOCUMENT
+Version 3.0 | Engineering Team Internal
+================================================================
+
+1. SYSTEM ARCHITECTURE OVERVIEW
+---------------------------------
+CrocCRM follows a microservices-inspired monolith ("modular monolith") architecture deployed on Railway. The system is split into five logical domains:
+
+  a) Ingestion Domain    — Email intake, document parsing, OCR
+  b) Classification Domain — Three-tier AI pipeline for deal categorization
+  c) Underwriting Domain — Rules engine, score computation, lender matching
+  d) Pipeline Domain     — Deal state machine, broker workflow
+  e) Security Domain     — Watermarking, access tracking, audit logging
+
+2. EMAIL CLASSIFICATION PIPELINE (Three-Tier)
+-----------------------------------------------
+Tier 1 — DistilBERT Fine-Tuned Model:
+  - Trained on ~34,000 labeled email records
+  - 7 output classes: MCA_Application, Bank_Statement, Merchant_Query, Funding_Offer, Approval, Decline, Other
+  - Inference latency: <50ms per email
+  - Confidence threshold: 0.85 (falls through to Tier 2 below threshold)
+
+Tier 2 — Claude API (Anthropic):
+  - Invoked for ambiguous classifications (confidence < 0.85)
+  - Uses structured prompt with few-shot examples
+  - Returns classification + extracted metadata (business name, requested amount, product type)
+  - Cost: ~$0.003 per ambiguous email (est. 15% of total volume)
+
+Tier 3 — Regex Fallback:
+  - Pattern library of 200+ regex rules
+  - Handles well-structured forms, standard templates
+  - Used as final fallback when Tier 2 fails or is unavailable
+  - Maintains 91% accuracy on structured inputs
+
+3. BANK STATEMENT PARSING
+--------------------------
+Native Parsers (deterministic, template-based):
+  - Chase: PDF template parser, handles 94% of Chase statements
+  - Wells Fargo: PDF template parser, handles 91% of WF statements
+  - Bank of America: PDF template parser, handles 89% of BofA statements
+  - PNC: PDF template parser, handles 87% of PNC statements
+
+LayoutLMv3 Fallback:
+  - Invoked for non-standard layouts, mobile statements, handwritten notes
+  - Fine-tuned on 5,000 bank statement pages
+  - Extracts: daily balances, deposits, NSF counts, average daily balance, beginning/ending balance
+  - Average processing time: 2.3 seconds per page
+
+Computed Metrics from Statements:
+  - Average Daily Balance (ADB)
+  - Net Monthly Deposits
+  - NSF/Overdraft frequency
+  - Revenue consistency score (0-100)
+  - Deposit velocity trend
+
+4. LENDER RULES ENGINE
+------------------------
+The rules engine evaluates each deal against a configurable matrix of lender requirements:
+
+  Eligibility Criteria (per lender config):
+    - Minimum FICO score
+    - Minimum time in business (months)
+    - Minimum monthly revenue ($)
+    - Maximum existing debt load
+    - Allowed/excluded industry SIC codes
+    - Allowed US states
+    - Minimum/maximum deal size
+
+  Matching Output:
+    - Eligible lenders list (ranked by likelihood of approval)
+    - Estimated terms (factor rate, advance amount, payback period)
+    - Confidence score per lender match
+    - Declination reasons for non-matching lenders
+
+5. WATERMARKING & BEACON TRACKING SYSTEM (Patent Pending)
+----------------------------------------------------------
+Architecture (per USPTO Provisional Patent #63/846,461):
+
+  Step 1 — Watermark Generation:
+    - Unique token generated per recipient per document
+    - Token embedded as invisible XObject on each PDF page
+    - Token also encoded in document metadata
+
+  Step 2 — Beacon Embedding (multi-channel):
+    Channel A: HTTP Pixel — 1x1 pixel image request to tracking endpoint
+    Channel B: DNS Lookup — subdomain query encoding token (e.g., TOKEN.track.domain.com)
+    Channel C: SMB/UNC Path — Windows UNC path reference (\\server\TOKEN\file)
+
+  Step 3 — Event Logging:
+    - Each channel fires independently on document open/print
+    - Events logged to Supabase with: recipient_id, document_id, channel, timestamp, IP, user_agent
+    - Webhook alerts configurable per document
+
+6. INFRASTRUCTURE & DEVOPS
+----------------------------
+Deployment:
+  - Railway for container orchestration
+  - Auto-deploy on main branch push
+  - Environment isolation: dev / staging / production
+
+Database:
+  - Supabase (PostgreSQL 15)
+  - pgvector extension for embedding storage
+  - Row-Level Security (RLS) enforced per tenant
+
+Security:
+  - Google OAuth 2.0 for user authentication (verification in progress)
+  - JWT tokens with 24hr expiry
+  - All PII encrypted at rest (AES-256)
+  - API rate limiting: 100 req/min per tenant
+
+Monitoring:
+  - Railway built-in metrics (CPU, RAM, request latency)
+  - Supabase dashboard for DB performance
+  - Claude API usage tracked per tenant for cost attribution
+
+7. COST OPTIMIZATION ROADMAP
+------------------------------
+Current monthly COGS breakdown (~$239/month total):
+  - Railway: $60/month
+  - Supabase: $25/month
+  - Anthropic API: $120/month (largest line item)
+  - Miscellaneous (DNS, storage): $34/month
+
+Planned Optimizations:
+  Phase 1 (Q2 2025): Deploy DistilBERT Tier 1 in production → reduce Claude API calls by ~60%
+  Phase 2 (Q3 2025): Cache frequent lender matches → reduce DB queries by ~40%
+  Phase 3 (Q4 2025): Migrate to dedicated GPU inference for DistilBERT → sub-10ms latency
+
+8. API DESIGN PRINCIPLES
+--------------------------
+All CrocCRM APIs follow these conventions:
+  - RESTful endpoints with OpenAPI 3.0 documentation
+  - All requests authenticated via Bearer token
+  - Pagination via cursor-based pagination (not offset)
+  - Errors follow RFC 7807 (Problem Details for HTTP APIs)
+  - Rate limits communicated via X-RateLimit-* headers

@@ -1,0 +1,292 @@
+{
+  "config": {
+    "docs_dir": "/Users/meghana/Downloads/rag_project/data/documents",
+    "index_dir": "/Users/meghana/Downloads/rag_project/data/index",
+    "strategy": "ChunkingStrategy.RECURSIVE",
+    "max_tokens": 400,
+    "overlap": 80,
+    "top_k": 5,
+    "use_mmr": true,
+    "mmr_lambda": 0.5,
+    "alpha": 0.7,
+    "model": "claude-sonnet-4-20250514",
+    "embed_model": "all-MiniLM-L6-v2"
+  },
+  "aggregates": {
+    "overall": {
+      "num_queries": 12,
+      "precision_at_k": 0.6,
+      "recall_at_k": 0.9306,
+      "f1_at_k": 0.6786,
+      "mrr": 0.8542,
+      "ndcg_at_k": 1.2664,
+      "hit_rate": 1.0,
+      "rouge_1": 0.2681,
+      "rouge_2": 0.1759,
+      "rouge_l": 0.2419,
+      "token_overlap": 0.131,
+      "faithfulness": 0.6533,
+      "avg_latency_ms": 6481.75,
+      "avg_answer_len": 125.5
+    },
+    "by_difficulty": {
+      "easy": {
+        "count": 5,
+        "precision_at_k": 0.64,
+        "rouge_l": 0.22,
+        "faithfulness": 0.6353,
+        "avg_latency_ms": 5798.2
+      },
+      "medium": {
+        "count": 5,
+        "precision_at_k": 0.52,
+        "rouge_l": 0.2696,
+        "faithfulness": 0.6774,
+        "avg_latency_ms": 6225.0
+      },
+      "hard": {
+        "count": 2,
+        "precision_at_k": 0.7,
+        "rouge_l": 0.2276,
+        "faithfulness": 0.6382,
+        "avg_latency_ms": 8832.5
+      }
+    },
+    "by_category": {
+      "product": {
+        "count": 1,
+        "precision_at_k": 0.8,
+        "rouge_l": 0.4082
+      },
+      "technical": {
+        "count": 4,
+        "precision_at_k": 0.65,
+        "rouge_l": 0.2162
+      },
+      "business": {
+        "count": 2,
+        "precision_at_k": 0.2,
+        "rouge_l": 0.2082
+      },
+      "company": {
+        "count": 1,
+        "precision_at_k": 0.4,
+        "rouge_l": 0.2464
+      },
+      "legal": {
+        "count": 1,
+        "precision_at_k": 1.0,
+        "rouge_l": 0.2028
+      },
+      "security": {
+        "count": 1,
+        "precision_at_k": 1.0,
+        "rouge_l": 0.1281
+      },
+      "compliance": {
+        "count": 2,
+        "precision_at_k": 0.5,
+        "rouge_l": 0.3185
+      }
+    },
+    "confidence_distribution": {
+      "high": 12,
+      "medium": 0,
+      "low": 0
+    }
+  },
+  "per_query": [
+    {
+      "id": "q01",
+      "query": "What are the five types of commercial loans CrocCRM supports?",
+      "difficulty": "easy",
+      "category": "product",
+      "latency_ms": 4832,
+      "confidence": "high",
+      "precision_at_k": 0.8,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.5706417189553201,
+      "rouge_l": 0.40816326530612246,
+      "faithfulness": 0.5892857142857143,
+      "answer": "Based on the provided documents, CrocCRM supports five commercial lending product types [Source: product_faq.txt]:\n\n\u2022 **Merchant Cash Advance (MCA)**\n\u2022 **SBA loans (7a and 504 programs)**\n\u2022 **Invoice Factoring**\n\u2022 **Equipment Financing**\n\u2022 **Real Estate Cash-Out Refinancing**\n\nEach product type has ",
+      "reference": "CrocCRM supports Merchant Cash Advance (MCA), SBA loans (7a and 504), Invoice Factoring, Equipment Financing, and Real Estate Cash-Out Refinancing."
+    },
+    {
+      "id": "q02",
+      "query": "How does the three-tier email classification pipeline work?",
+      "difficulty": "medium",
+      "category": "technical",
+      "latency_ms": 11116,
+      "confidence": "high",
+      "precision_at_k": 0.8,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.5706417189553201,
+      "rouge_l": 0.1754385964912281,
+      "faithfulness": 0.768595041322314,
+      "answer": "The three-tier email classification pipeline in CrocCRM works as follows:\n\n**Tier 1 - DistilBERT Fine-Tuned Model:**\n\u2022 A fine-tuned DistilBERT model trained on ~34,000 labeled email records attempts to classify emails first [Source: product_faq.txt, technical_architecture.txt]\n\u2022 It classifies emails",
+      "reference": "The pipeline uses three tiers: first a fine-tuned DistilBERT model with a 0.85 confidence threshold, then the Claude API for ambiguous cases, and finally a regex fallback library of 200+ patterns."
+    },
+    {
+      "id": "q03",
+      "query": "What is the monthly infrastructure cost for CrocCRM?",
+      "difficulty": "medium",
+      "category": "business",
+      "latency_ms": 5709,
+      "confidence": "high",
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "rouge_l": 0.24427480916030536,
+      "faithfulness": 0.582089552238806,
+      "answer": "Based on the provided documents, CrocCRM's monthly infrastructure cost is approximately **$239 per month** [Source: technical_architecture.txt].\n\nThe cost breakdown is as follows:\n\u2022 Railway (hosting): $60/month\n\u2022 Supabase (database): $25/month  \n\u2022 Anthropic API (Claude): $120/month (largest line ite",
+      "reference": "The current COGS is approximately $239 per month, broken down as Railway ($60), Supabase ($25), Anthropic API ($120), and miscellaneous costs ($34)."
+    },
+    {
+      "id": "q04",
+      "query": "What data does CrocCRM extract from bank statements?",
+      "difficulty": "medium",
+      "category": "technical",
+      "latency_ms": 7568,
+      "confidence": "high",
+      "precision_at_k": 0.6,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg": 1.3065735963827294,
+      "rouge_l": 0.2994011976047904,
+      "faithfulness": 0.7272727272727273,
+      "answer": "Based on the provided documents, CrocCRM extracts the following data from bank statements:\n\n**Core Financial Metrics:**\n\u2022 Average Daily Balance (ADB)\n\u2022 Net Monthly Deposits\n\u2022 NSF/Overdraft count per month\n\u2022 Beginning and Ending Balance\n\u2022 Revenue Consistency Score (0-100 scale)\n\u2022 Deposit Velocity Tre",
+      "reference": "CrocCRM extracts Average Daily Balance, Net Monthly Deposits, NSF/Overdraft count per month, Beginning and Ending Balance, Revenue Consistency Score (0-100), and Deposit Velocity Trend."
+    },
+    {
+      "id": "q05",
+      "query": "Who are the co-founders of Pathway Catalyst Partners and what is their equity split?",
+      "difficulty": "easy",
+      "category": "company",
+      "latency_ms": 4678,
+      "confidence": "high",
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg": 1.0616063116448506,
+      "rouge_l": 0.24637681159420294,
+      "faithfulness": 0.6493506493506493,
+      "answer": "Based on the provided documents, Pathway Catalyst Partners was co-founded by **Maheedhar (CTO) and Thomas Chillemi (CEO) with a 50-50 equity split** [Source: company_handbook.txt].\n\nThe documents provide additional details about each co-founder's roles:\n\n\u2022 **Thomas Chillemi (CEO)**: US Citizen, prim",
+      "reference": "The company was co-founded by Maheedhar (CTO) and Thomas Chillemi (CEO) with a 50-50 equity structure."
+    },
+    {
+      "id": "q06",
+      "query": "What is the patent pending technology used in CrocCRM?",
+      "difficulty": "hard",
+      "category": "legal",
+      "latency_ms": 9587,
+      "confidence": "high",
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.3836491390379002,
+      "rouge_l": 0.20276497695852536,
+      "faithfulness": 0.6513761467889908,
+      "answer": "Based on the provided documents, CrocCRM uses **patent-pending watermarking technology** as described in USPTO Provisional Patent #63/846,461 [Source: company_handbook.txt, product_faq.txt].\n\nKey features of this watermarking system include:\n\n\u2022 **Recipient-specific PDF watermarking** - Each PDF sent",
+      "reference": "CrocCRM holds USPTO Provisional Patent #63/846,461 for a recipient-specific PDF watermarking system with multi-channel beacon tracking via HTTP pixel, DNS lookup, and SMB/UNC path."
+    },
+    {
+      "id": "q07",
+      "query": "What authentication method does CrocCRM use?",
+      "difficulty": "easy",
+      "category": "security",
+      "latency_ms": 7136,
+      "confidence": "high",
+      "precision_at_k": 1.0,
+      "recall_at_k": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.3836491390379002,
+      "rouge_l": 0.12807881773399013,
+      "faithfulness": 0.6435643564356436,
+      "answer": "Based on the provided documents, CrocCRM uses **Google OAuth 2.0** for user authentication [Source: product_faq.txt]. Here are the key authentication and access control details:\n\n## Authentication System:\n\u2022 **Google OAuth 2.0** for user login [Source: product_faq.txt]\n\u2022 **JWT tokens** are issued upo",
+      "reference": "CrocCRM uses Google OAuth 2.0 for user authentication, with JWT tokens that expire after 24 hours."
+    },
+    {
+      "id": "q08",
+      "query": "What is the data retention policy for audit logs?",
+      "difficulty": "medium",
+      "category": "compliance",
+      "latency_ms": 2535,
+      "confidence": "high",
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 2.1309297535714578,
+      "rouge_l": 0.38461538461538464,
+      "faithfulness": 0.6071428571428571,
+      "answer": "Based on the provided documents, audit logs are retained for **7 years** to meet financial services compliance requirements [Source: security_policy.txt].\n\n**Confidence: High** - This information is explicitly stated in the data retention and deletion section of the security policy document.",
+      "reference": "Audit logs are retained for 7 years for financial services compliance."
+    },
+    {
+      "id": "q09",
+      "query": "What banks have native parsers in CrocCRM?",
+      "difficulty": "easy",
+      "category": "technical",
+      "latency_ms": 7973,
+      "confidence": "high",
+      "precision_at_k": 0.8,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.4209866244900746,
+      "rouge_l": 0.14545454545454542,
+      "faithfulness": 0.6941176470588235,
+      "answer": "Based on the provided documents, CrocCRM has native parsers integrated for the following banks:\n\n\u2022 **Chase** - handles 94% of Chase statements [Source: technical_architecture.txt]\n\u2022 **Wells Fargo** - handles 91% of Wells Fargo statements [Source: technical_architecture.txt]  \n\u2022 **Bank of America** -",
+      "reference": "CrocCRM has native parsers for Chase, Wells Fargo, Bank of America, and PNC."
+    },
+    {
+      "id": "q10",
+      "query": "What is CrocCRM's monthly recurring revenue and growth rate?",
+      "difficulty": "easy",
+      "category": "business",
+      "latency_ms": 4372,
+      "confidence": "high",
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rouge_l": 0.17204301075268816,
+      "faithfulness": 0.6,
+      "answer": "Based on the provided documents, CrocCRM's current business metrics are:\n\n\u2022 **Monthly Recurring Revenue (MRR)**: ~$3,000 [Source: company_handbook.txt]\n\u2022 **Month-over-Month Growth Rate**: ~50% [Source: company_handbook.txt]\n\nThese metrics are as of Q1 2025, with additional context showing:\n\u2022 3 payin",
+      "reference": "CrocCRM has approximately $3,000 in MRR with approximately 50% month-over-month growth and zero churn."
+    },
+    {
+      "id": "q11",
+      "query": "What compliance frameworks does CrocCRM support?",
+      "difficulty": "hard",
+      "category": "compliance",
+      "latency_ms": 8078,
+      "confidence": "high",
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 0.25,
+      "ndcg": 0.8175293653079347,
+      "rouge_l": 0.25233644859813087,
+      "faithfulness": 0.625,
+      "answer": "Based on the provided documents, CrocCRM is designed to support broker compliance with the following specific frameworks and regulatory standards:\n\n\u2022 **Gramm-Leach-Bliley Act (GLBA)** - for financial data privacy [Source: security_policy.txt]\n\u2022 **California Consumer Privacy Act (CCPA)** - for consum",
+      "reference": "CrocCRM is designed to support compliance with the Gramm-Leach-Bliley Act (GLBA), California Consumer Privacy Act (CCPA), and SOC 2 Type II (in progress, target Q4 2025)."
+    },
+    {
+      "id": "q12",
+      "query": "What is the rate limit for API access in CrocCRM?",
+      "difficulty": "medium",
+      "category": "technical",
+      "latency_ms": 4197,
+      "confidence": "high",
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "rouge_l": 0.2444444444444444,
+      "faithfulness": 0.7017543859649122,
+      "answer": "Based on the provided documents, the API rate limit for CrocCRM is **100 requests per minute per tenant** [Source: security_policy.txt].\n\nAdditional details about API access controls:\n\u2022 All API endpoints require Bearer token authentication\n\u2022 Tokens expire after 24 hours  \n\u2022 Suspicious API activity t",
+      "reference": "The API rate limit is 100 requests per minute per tenant."
+    }
+  ]
+}
